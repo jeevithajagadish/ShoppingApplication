@@ -1,0 +1,7 @@
+
+    <!-- <p-button label="Check" /> -->
+<div class="list">
+    <div class="list-item" *ngFor="let product of products$ | async">
+            <app-product-card [productItem]="product"></app-product-card>
+    </div> 
+</div>

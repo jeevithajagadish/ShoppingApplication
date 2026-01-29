@@ -1,0 +1,15 @@
+<div (click)="openProductDetails()">
+<p-card [style]="{ width: '25rem', overflow: 'hidden' }">
+    <ng-template #header>
+        <img alt="Card" [src]="productItem.thumbnail" />
+    </ng-template>
+    <ng-template #title> {{ productItem.title }} </ng-template>
+    <ng-template #subtitle> {{ productItem.description }} </ng-template>
+
+    <ng-template #footer>
+        <div class="flex gap-4 mt-1">
+            
+        </div>
+    </ng-template>
+</p-card>
+</div>

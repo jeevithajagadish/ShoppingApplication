@@ -1,0 +1,6 @@
+<ng-container *ngIf="selectProduct$ | async as product">
+    <img alt="Card" class="product-image" [src]="product.images? product.images[0]: product.thumbnail" />
+    <div> {{ product.title }} </div>
+    <div> {{ product.description }} </div>
+    <button>Add to Cart</button>
+</ng-container>

@@ -1,0 +1,11 @@
+.list {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    flex-flow: wrap;
+
+    .list-item {
+        width: 20em;
+    }
+
+}
