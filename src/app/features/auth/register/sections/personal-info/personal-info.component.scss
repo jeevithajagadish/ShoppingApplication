@@ -1,0 +1,273 @@
+// ─────────────────────────────────────────────
+// personal-info.component.scss
+//
+// Covers every element inside the Personal Info
+// section card:
+//   • section card wrapper & header
+//   • avatar row (initials circle + upload btn)
+//   • form field layout (single / two-col / phone)
+//   • label, input, select, hint, error, valid
+//   • entry animation (card slides up on load)
+// ─────────────────────────────────────────────
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── Section card ──────────────────────────────
+// The white card that wraps the whole section
+.personal-info {
+  @include section-card;
+
+  // Staggered entry — card fades + slides up when
+  // the register page first renders
+  animation: cardEnter 0.35s ease both;
+
+  // personal-info is section 1 — no delay
+  animation-delay: 0s;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+// ── Section header ────────────────────────────
+// Coloured top strip with icon + title + subtitle
+.personal-info__header {
+  @include flex-row($space-3);
+  padding: $space-4 $space-6;
+  background: $gray-50;
+  border-bottom: $border-default;
+
+  @include respond-below(sm) {
+    padding: $space-3 $space-4;
+  }
+}
+
+// Numbered circle badge
+.personal-info__icon {
+  @include flex-row;
+  @include avatar-circle(30px);
+  background: $brand-50;
+  color: $brand-600;
+  border: 0.5px solid $brand-100;
+  font-family: $font-body;       // override display font for single digit
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.personal-info__title {
+  font-size: 14px;
+  font-weight: 500;
+  color: $gray-800;
+  line-height: 1.3;
+}
+
+.personal-info__subtitle {
+  font-size: 12px;
+  font-weight: 300;
+  color: $gray-600;
+  margin-top: 2px;
+}
+
+
+// ── Section body ──────────────────────────────
+// Padded area that holds all form fields
+.personal-info__body {
+  padding: $space-6;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+
+  @include respond-below(sm) {
+    padding: $space-4;
+    gap: $space-4;
+  }
+}
+
+
+// ── Avatar row ────────────────────────────────
+// Sits at the top of the form body
+.avatar-row {
+  @include flex-row($space-4);
+}
+
+// The initials circle — colour matches brand palette
+.avatar-circle {
+  @include avatar-circle(54px);
+  background: $brand-50;
+  color: $brand-600;
+  border: 1.5px solid $brand-100;
+  letter-spacing: 1px;
+
+  // Smooth update when first/last name changes
+  transition: color $transition-base, background $transition-base;
+}
+
+.avatar-info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+// Photo upload button — ghost style
+.btn-upload {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  height: 34px;
+  padding: 0 $space-3;
+  font-size: 13px;
+  font-weight: 500;
+  color: $gray-800;
+  background: #ffffff;
+  border: $border-default;
+  border-radius: $radius-md;
+  cursor: pointer;
+  transition: $transition-base;
+
+  &:hover {
+    border-color: rgba(0,0,0,0.25);
+    background: $gray-50;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.upload-hint {
+  @include hint-text;
+}
+
+
+// ── Field rows ────────────────────────────────
+// Two-column grid — collapses to 1 col on mobile
+.field-row {
+  @include two-col-grid;
+}
+
+// Full-width field that spans both columns
+.field-row--full {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+
+// ── Individual field wrapper ───────────────────
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+// Span both columns of the grid
+.field--full {
+  grid-column: 1 / -1;
+}
+
+
+// ── Label ─────────────────────────────────────
+.field__label {
+  @include field-label;
+}
+
+
+// ── Base input / select ───────────────────────
+// Applied to every <input> and <select> in this section
+.field__input,
+.field__select {
+  @include input-base;
+}
+
+// Select needs a custom arrow since we strip appearance
+.field__select {
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888780' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+
+// ── Hint text ─────────────────────────────────
+.field__hint {
+  @include hint-text;
+}
+
+
+// ── Error message ─────────────────────────────
+// Rendered by <app-field-error> component
+// The component itself uses this host class
+.field__error {
+  @include error-text;
+}
+
+
+// ── Success message ────────────────────────────
+.field__success {
+  @include success-text;
+}
+
+
+// ── Phone row ─────────────────────────────────
+// Country code dropdown + number input side by side
+.phone-row {
+  display: flex;
+  gap: $space-2;
+  align-items: flex-start;
+}
+
+// Country code prefix dropdown — fixed narrow width
+.phone-row__code {
+  @include input-base;
+  width: 110px;
+  flex-shrink: 0;
+  padding-right: 28px;                 // room for arrow
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888780' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  cursor: pointer;
+}
+
+// Number input takes remaining width
+.phone-row__number {
+  @include input-base;
+  flex: 1;
+}
+
+
+// ── Divider ───────────────────────────────────
+// Optional thin rule between field groups
+.section-divider {
+  height: 0.5px;
+  background: $gray-200;
+  margin: $space-1 0;
+}
+
+
+// ── Validator badge (inline label badge) ──────
+// Small pill label on the field label
+.validator-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 400;
+  padding: 1px 7px;
+  border-radius: $radius-full;
+  margin-left: $space-2;
+  vertical-align: middle;
+  line-height: 1.6;
+
+  &--custom  { background: $brand-50;   color: $brand-600;   }
+  &--async   { background: $success-50; color: $success-600; }
+  &--cross   { background: $danger-50;  color: $danger-600;  }
+  &--dynamic { background: #E6F1FB;     color: #185FA5;      }
+  &--dep     { background: $warning-50; color: $warning-600; }
+}

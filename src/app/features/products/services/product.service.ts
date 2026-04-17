@@ -12,6 +12,8 @@ interface ProductResponse {
     products: Product[]
 }
 
+
+
 @Injectable({
   providedIn: 'root'
 })
@@ -21,6 +23,8 @@ private readonly API_URL_PRODUCT = 'https://dummyjson.com/products/';
 
 
   constructor(private http: HttpClient) {}
+
+  
 
   /**
    * Fetch all products

@@ -1,0 +1,150 @@
+<!-- Outer block matches .personal-info in SCSS -->
+<div class="personal-info" [formGroup]="personalInfoForm">
+
+  <!-- Header strip -->
+  <div class="personal-info__header">
+    <div class="personal-info__icon">1</div>
+    <div>
+      <div class="personal-info__title">Personal Information</div>
+      <div class="personal-info__subtitle">Your real name and profile photo</div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="personal-info__body">
+
+    <!-- Avatar row -->
+    <div class="avatar-row">
+      <div class="avatar-circle">
+        {{ initials || '?'}}
+      </div>
+      <div class="avatar-info">
+        <button type="button" class="btn-upload">Upload photo</button>
+        <span class="upload-hint">JPG or PNG, max 2MB</span>
+      </div>
+    </div>
+
+    <!-- First Name + Last Name -->
+    <div class="field-row">
+
+      <div class="field">
+        <label class="field__label" for="firstName">
+          First name <span class="required">*</span>
+        </label>
+        <input
+          class="field__input"
+          id="firstName"
+          type="text"
+          formControlName="firstName"
+          placeholder="Jane"
+          [class.error]="personalInfoForm.get('firstName')?.invalid &&
+                         personalInfoForm.get('firstName')?.touched"
+          [class.valid]="personalInfoForm.get('firstName')?.valid &&
+                         personalInfoForm.get('firstName')?.touched"
+        >
+        <app-field-error
+          [control]="personalInfoForm.get('firstName')">
+        </app-field-error>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="lastName">
+          Last name <span class="required">*</span>
+        </label>
+        <input
+          class="field__input"
+          id="lastName"
+          type="text"
+          formControlName="lastName"
+          placeholder="Doe"
+          [class.error]="personalInfoForm.get('lastName')?.invalid &&
+                         personalInfoForm.get('lastName')?.touched"
+          [class.valid]="personalInfoForm.get('lastName')?.valid &&
+                         personalInfoForm.get('lastName')?.touched"
+        >
+        <app-field-error
+          [control]="personalInfoForm.get('lastName')">
+        </app-field-error>
+      </div>
+
+    </div>
+
+    <!-- Date of Birth + Gender -->
+    <div class="field-row">
+
+      <div class="field">
+        <label class="field__label" for="dob">
+          Date of birth <span class="required">*</span>
+        </label>
+        <input
+          class="field__input"
+          id="dob"
+          type="date"
+          formControlName="dateOfBirth"
+          [class.error]="personalInfoForm.get('dateOfBirth')?.invalid &&
+                         personalInfoForm.get('dateOfBirth')?.touched"
+          [class.valid]="personalInfoForm.get('dateOfBirth')?.valid &&
+                         personalInfoForm.get('dateOfBirth')?.touched"
+        >
+        <span class="field__hint">Must be 18 or older to register</span>
+        <app-field-error
+          [control]="personalInfoForm.get('dateOfBirth')">
+        </app-field-error>
+      </div>
+
+      <div class="field">
+        <label class="field__label" for="gender">Gender</label>
+        <select
+          class="field__select"
+          id="gender"
+          formControlName="gender"
+          [class.error]="personalInfoForm.get('gender')?.invalid &&
+                         personalInfoForm.get('gender')?.touched"
+        >
+          <!-- ✅ blank first option so no gender is pre-selected -->
+          <option value="">Select gender</option>
+          <option *ngFor="let g of genderOptions" [value]="g">{{ g }}</option>
+        </select>
+        <app-field-error
+          [control]="personalInfoForm.get('gender')">
+        </app-field-error>
+      </div>
+
+    </div>
+
+    <!-- Phone number — country code + number side by side -->
+    <div class="field">
+      <label class="field__label">
+        Phone number <span class="required">*</span>
+      </label>
+      <div class="phone-row">
+
+        <select
+          class="phone-row__code"
+          formControlName="countryCode"
+        >
+          <option *ngFor="let c of countryCodes" [value]="c.code">
+            {{ c.flag }} {{ c.code }}
+          </option>
+        </select>
+
+        <input
+          class="phone-row__number"
+          id="phone"
+          type="tel"
+          formControlName="phone"
+          placeholder="98765 43210"
+          [class.error]="personalInfoForm.get('phone')?.invalid &&
+                         personalInfoForm.get('phone')?.touched"
+          [class.valid]="personalInfoForm.get('phone')?.valid &&
+                         personalInfoForm.get('phone')?.touched"
+        >
+      </div>
+      <span class="field__hint">Used for OTP and order updates</span>
+      <app-field-error
+        [control]="personalInfoForm.get('phone')">
+      </app-field-error>
+    </div>
+
+  </div>
+</div>

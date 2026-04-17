@@ -1,0 +1,239 @@
+// ─────────────────────────────────────────────
+// _mixins.scss
+// Reusable SCSS mixins for the form system
+// ─────────────────────────────────────────────
+
+@use 'variables' as *;
+
+
+// ── Responsive breakpoint helper ──────────────
+// Usage: @include respond-below(md) { ... }
+@mixin respond-below($bp) {
+  @if $bp == sm { @media (max-width: $bp-sm) { @content; } }
+  @else if $bp == md { @media (max-width: $bp-md) { @content; } }
+  @else if $bp == lg { @media (max-width: $bp-lg) { @content; } }
+}
+
+
+// ── Base input styles ─────────────────────────
+// Used by input, select, textarea
+// Apply with @include input-base;
+@mixin input-base {
+  width: 100%;
+  height: $input-height;
+  padding: 0 $input-padding-x;
+  font-family: $font-body;
+  font-size: $input-font-size;
+  font-weight: 400;
+  color: $gray-800;
+  background: #ffffff;
+  border: $border-default;
+  border-radius: $radius-md;
+  outline: none;
+  transition: $transition-base;
+  appearance: none;
+  -webkit-appearance: none;
+
+  &::placeholder {
+    color: $gray-400;
+    font-weight: 300;
+  }
+
+  &:hover:not(:disabled):not(:focus) {
+    border: $border-hover;
+  }
+
+  &:focus {
+    border: $border-focus;
+    box-shadow: $shadow-focus-brand;
+  }
+
+  &:disabled {
+    background: $gray-100;
+    color: $gray-400;
+    cursor: not-allowed;
+    border-color: transparent;
+  }
+
+  // States applied via Angular [class.error] / [class.valid]
+  &.error {
+    border: $border-error;
+    background: $danger-50;
+
+    &:focus {
+      box-shadow: $shadow-focus-danger;
+    }
+  }
+
+  &.valid {
+    border: $border-success;
+
+    &:focus {
+      box-shadow: $shadow-focus-success;
+    }
+  }
+}
+
+
+// ── Field label ───────────────────────────────
+@mixin field-label {
+  display: block;
+  font-family: $font-body;
+  font-size: $label-font-size;
+  font-weight: 500;
+  color: $gray-600;
+  letter-spacing: 0.3px;
+  margin-bottom: $space-1;
+
+  .required {
+    color: $color-required;
+    margin-left: 2px;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 400;
+    padding: 1px 6px;
+    border-radius: $radius-full;
+    margin-left: $space-2;
+    vertical-align: middle;
+
+    &--purple {
+      background: $brand-50;
+      color: $brand-600;
+    }
+
+    &--green {
+      background: $success-50;
+      color: $success-600;
+    }
+
+    &--amber {
+      background: $warning-50;
+      color: $warning-600;
+    }
+
+    &--blue {
+      background: #E6F1FB;
+      color: #185FA5;
+    }
+
+    &--red {
+      background: $danger-50;
+      color: $danger-600;
+    }
+  }
+}
+
+
+// ── Hint text ─────────────────────────────────
+@mixin hint-text {
+  font-size: $hint-font-size;
+  color: $gray-400;
+  line-height: 1.5;
+  margin-top: $space-1;
+}
+
+
+// ── Error message ─────────────────────────────
+@mixin error-text {
+  font-size: $error-font-size;
+  color: $danger-600;
+  line-height: 1.5;
+  margin-top: $space-1;
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+
+  &::before {
+    content: '✗';
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+}
+
+
+// ── Success message ────────────────────────────
+@mixin success-text {
+  font-size: $error-font-size;
+  color: $success-600;
+  line-height: 1.5;
+  margin-top: $space-1;
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+
+  &::before {
+    content: '✓';
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+}
+
+
+// ── Section card ──────────────────────────────
+@mixin section-card {
+  background: #ffffff;
+  border: $border-default;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+
+  &:focus-within {
+    box-shadow: 0 4px 16px rgba(83, 74, 183, 0.08);
+  }
+}
+
+
+// ── Two column grid ───────────────────────────
+@mixin two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-4;
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+// ── Three column grid ─────────────────────────
+@mixin three-col-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: $space-4;
+
+  @include respond-below(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include respond-below(sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+// ── Flex row helper ───────────────────────────
+@mixin flex-row($gap: $space-3) {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+
+// ── Avatar circle ─────────────────────────────
+@mixin avatar-circle($size: 52px) {
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: $font-display;
+  font-size: calc($size * 0.38);
+  font-weight: 600;
+  user-select: none;
+}

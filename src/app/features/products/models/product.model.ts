@@ -9,3 +9,5 @@ export interface Product {
   shippingInformation? : string;
   warranty? : string;
 }
+
+

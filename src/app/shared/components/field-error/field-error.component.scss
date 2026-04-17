@@ -1,0 +1,34 @@
+// ─────────────────────────────────────────────
+// field-error.component.scss
+// Styles for the reusable <app-field-error>
+// component used across ALL form sections
+// ─────────────────────────────────────────────
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+
+// The host element of the component
+// :host makes the component itself a block element
+:host {
+  display: block;
+}
+
+// Each individual error message line
+.error-msg {
+  @include error-text;
+
+  // Animate in when error appears
+  animation: errorFadeIn 0.18s ease both;
+}
+
+@keyframes errorFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

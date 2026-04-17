@@ -1,0 +1,8 @@
+<form [formGroup]="registerForm">
+    <app-personal-info [parentForm]="registerForm"></app-personal-info>
+    <app-account-details [parentForm]="registerForm"></app-account-details>
+
+    <button (click)="onSubmitFn()" class="btn-submit">Register User</button>
+
+
+</form>

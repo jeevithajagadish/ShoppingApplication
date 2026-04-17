@@ -1,2 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
-@import "primeicons/primeicons.css";
+// ─────────────────────────────────────────────
+// styles.scss  (src/styles.scss)
+// Global base styles — loaded once for the app
+// ─────────────────────────────────────────────
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// Google Fonts — loaded globally so components don't duplicate the request
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+
+
+// ── Reset ─────────────────────────────────────
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: $font-body;
+  font-weight: 400;
+  color: $gray-800;
+  background: $gray-100;
+  line-height: 1.6;
+  padding: 2rem;
+
+}
+
+a {
+  color: $brand-600;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+button {
+  cursor: pointer;
+  font-family: $font-body;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}

@@ -1,0 +1,197 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// ── Section card ──────────────────────────────
+.account-credentials {
+  @include section-card;
+  animation: cardEnter 0.35s ease both;
+  animation-delay: 0.1s;
+
+  // ── Header strip ────────────────────────────
+  .header {
+    @include flex-row($space-3);
+    padding: $space-4 $space-6;
+    background: $gray-50;
+    border-bottom: $border-default;
+
+    @include respond-below(sm) {
+      padding: $space-3 $space-4;
+    }
+
+    .icon {
+      @include avatar-circle(30px);
+      background: $success-50;
+      color: $success-600;
+      border: 0.5px solid $success-100;
+      font-family: $font-body;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .title {
+      font-size: 14px;
+      font-weight: 500;
+      color: $gray-800;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      font-weight: 300;
+      color: $gray-600;
+      margin-top: 2px;
+    }
+  }
+
+  // ── Body ────────────────────────────────────
+  .body {
+    padding: $space-6;
+    display: flex;
+    flex-direction: column;
+    gap: $space-5;
+
+    @include respond-below(sm) {
+      padding: $space-4;
+      gap: $space-4;
+    }
+  }
+}
+
+// ── Field row grid ────────────────────────────
+.field-row { @include two-col-grid; }
+
+// ── Field ─────────────────────────────────────
+.field {
+  display: flex;
+  flex-direction: column;
+
+  // Label
+  .label {
+    @include field-label;
+
+    .required { color: $color-required; margin-left: 2px; }
+  }
+
+  // Input
+  .input {
+    @include input-base;
+
+    // when icon/toggle sits inside — add right padding
+    &.has-icon { padding-right: 42px; }
+  }
+
+  // Select
+  .select {
+    @include input-base;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888780' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    cursor: pointer;
+  }
+
+  // Hint text
+  .hint { @include hint-text; }
+
+  // Error message
+  .error-msg { @include error-text; }
+
+  // Success message
+  .success-msg { @include success-text; }
+
+  // Validator badge inside label
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 400;
+    padding: 1px 7px;
+    border-radius: $radius-full;
+    margin-left: $space-2;
+    vertical-align: middle;
+    line-height: 1.6;
+
+    &.custom { background: $brand-50;   color: $brand-600;   }
+    &.async  { background: $success-50; color: $success-600; }
+    &.cross  { background: $danger-50;  color: $danger-600;  }
+  }
+
+  // Input wrapper — positions toggle/spinner inside input
+  .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    // make sure input fills the wrapper width
+    .input { width: 100%; }
+
+    // show/hide password toggle button
+    .toggle {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 0;
+      line-height: 1;
+      color: $gray-400;
+      transition: color $transition-fast;
+
+      &:hover { color: $gray-800; }
+    }
+
+    // async validator spinner
+    .spinner {
+      position: absolute;
+      right: 12px;
+      font-size: 16px;
+      color: $brand-400;
+      animation: spin 1s linear infinite;
+    }
+  }
+
+  // Password strength bar
+  .strength {
+    margin-top: $space-2;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+
+    .track {
+      height: 4px;
+      background: $gray-200;
+      border-radius: $radius-full;
+      overflow: hidden;
+
+      .fill {
+        height: 100%;
+        border-radius: $radius-full;
+        transition: width 0.3s ease, background 0.3s ease;
+
+        &.weak   { background: $danger-400;  }
+        &.fair   { background: $warning-400; }
+        &.good   { background: $success-100; }
+        &.strong { background: $success-400; }
+      }
+    }
+
+    .strength-label {
+      font-size: $hint-font-size;
+      font-weight: 500;
+
+      &.weak   { color: $danger-600;  }
+      &.fair   { color: $warning-600; }
+      &.good   { color: $success-600; }
+      &.strong { color: $success-400; }
+    }
+  }
+}

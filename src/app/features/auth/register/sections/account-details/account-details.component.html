@@ -1,0 +1,198 @@
+<div class="account-credentials" [formGroup]="section">
+
+
+  <div class="header">
+    <div class="icon">2</div>
+    <div>
+      <div class="title">Account Credentials</div>
+      <div class="subtitle">Your login email and secure password</div>
+    </div>
+  </div>
+
+   <div class="body">
+
+    <!-- Email — has async validator -->
+    <div class="field">
+      <label class="label" for="email">
+        Email address <span class="required">*</span>
+        <span class="badge async">async validator</span>
+      </label>
+      <div class="input-wrapper">
+        <input
+          class="input"
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          [class.error]="section.get('email')?.invalid &&
+                         section.get('email')?.touched &&
+                         !isEmailPending"
+          [class.valid]="section.get('email')?.valid &&
+                         section.get('email')?.touched &&
+                         !isEmailPending"
+        >
+        <span class="spinner" *ngIf="isEmailPending">⟳</span>
+      </div>
+      <span class="hint">We'll send a verification link here</span>
+
+     <app-field-error
+          [control]="section.get('email')">
+        </app-field-error>
+    <span class="success-msg"
+        *ngIf="section.get('email')?.valid &&
+               section.get('email')?.touched &&
+               !isEmailPending">
+        Email is available
+      </span>
+    </div>
+
+
+    <!-- Password + Confirm Password -->
+    <div class="field-row">
+
+      <div class="field">
+        <label class="label" for="password">
+          Password <span class="required">*</span>
+          <span class="badge custom">custom validator</span>
+        </label>
+        <div class="input-wrapper">
+          <input
+            class="input has-icon"
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Min 8 characters"
+            [class.error]="section.get('password')?.invalid &&
+                           section.get('password')?.touched"
+            [class.valid]="section.get('password')?.valid &&
+                           section.get('password')?.touched"
+          >
+          <button
+            type="button"
+            class="toggle"
+            (click)="showPassword = !showPassword">
+            {{ showPassword ? '🙈' : '👁' }}
+          </button>
+        </div>
+
+        <div class="strength" *ngIf="section.get('password')?.value">
+          <div class="track">
+            <div
+              class="fill"
+              [class]="'fill ' + strengthClass"
+              [style.width.%]="passwordStrength * 25">
+            </div>
+          </div>
+          <span class="strength-label" [class]="'strength-label ' + strengthClass">
+            {{ passwordStrength }}
+          </span>
+        </div>
+
+        <ng-container *ngIf="section.get('password')?.touched">
+          <span class="error-msg"
+            *ngIf="section.get('password')?.hasError('minlength') ||
+                   section.get('password')?.hasError('missingUppercase') ||
+                   section.get('password')?.hasError('missingLowercase') ||
+                   section.get('password')?.hasError('missingNumber') ||
+                   section.get('password')?.hasError('missingSpecial')">
+            Password must be 8+ chars with uppercase,
+            lowercase, number and special character
+          </span>
+        </ng-container>
+      </div>
+
+      <div class="field">
+        <label class="label" for="confirmPassword">
+          Confirm password <span class="required">*</span>
+          <span class="badge cross">cross-field</span>
+        </label>
+        <div class="input-wrapper">
+          <input
+            class="input has-icon"
+            id="confirmPassword"
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            formControlName="confirmPassword"
+            placeholder="Repeat password"
+            [class.error]="(section.get('confirmPassword')?.touched &&
+                            section.get('confirmPassword')?.invalid) ||
+                           (section.hasError('passwordMismatch') &&
+                            section.get('confirmPassword')?.touched)"
+            [class.valid]="section.get('confirmPassword')?.touched &&
+                           !section.hasError('passwordMismatch') &&
+                           section.get('confirmPassword')?.value"
+          >
+          <button
+            type="button"
+            class="toggle"
+            (click)="showConfirmPassword = !showConfirmPassword">
+            {{ showConfirmPassword ? '🙈' : '👁' }}
+          </button>
+        </div>
+
+        <span class="error-msg"
+          *ngIf="section.hasError('passwordMismatch') &&
+                 section.get('confirmPassword')?.touched">
+          Passwords do not match
+        </span>
+        <span class="success-msg"
+          *ngIf="!section.hasError('passwordMismatch') &&
+                  section.get('confirmPassword')?.value &&
+                  section.get('confirmPassword')?.touched">
+          Passwords match
+        </span>
+      </div>
+
+    </div>
+
+    <!-- Security Question + Answer -->
+    <div class="field-row">
+
+      <div class="field">
+        <label class="label" for="securityQuestion">
+          Security question <span class="required">*</span>
+        </label>
+        <select
+          class="select"
+          id="securityQuestion"
+          formControlName="securityQuestion"
+          [class.error]="section.get('securityQuestion')?.invalid &&
+                         section.get('securityQuestion')?.touched"
+        >
+          <option value="">Select a question</option>
+          <option *ngFor="let q of securityQuestions" [value]="q">{{ q }}</option>
+        </select>
+        <span class="error-msg"
+          *ngIf="section.get('securityQuestion')?.touched &&
+                 section.get('securityQuestion')?.hasError('required')">
+          Please select a security question
+        </span>
+      </div>
+
+      <div class="field">
+        <label class="label" for="securityAnswer">
+          Security answer <span class="required">*</span>
+        </label>
+        <input
+          class="input"
+          id="securityAnswer"
+          type="text"
+          formControlName="securityAnswer"
+          placeholder="Your answer"
+          [class.error]="section.get('securityAnswer')?.invalid &&
+                         section.get('securityAnswer')?.touched"
+          [class.valid]="section.get('securityAnswer')?.valid &&
+                         section.get('securityAnswer')?.touched"
+        >
+        <span class="hint">Answer is case insensitive</span>
+        <span class="error-msg"
+          *ngIf="section.get('securityAnswer')?.touched &&
+                 section.get('securityAnswer')?.hasError('required')">
+          Security answer is required
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

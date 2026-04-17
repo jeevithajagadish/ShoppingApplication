@@ -1,0 +1,86 @@
+<div class="infinite-scroll-container" #scrollContainer>
+  <!-- Virtual scrolling spacer for proper scroll height -->
+  <div 
+    *ngIf="config.virtualScrolling" 
+    class="scroll-spacer"
+    [style.height.px]="getTotalHeight()">
+  </div>
+
+  <!-- Items container with transform for virtual scrolling -->
+  <div 
+    class="items-wrapper"
+    [style.transform]="config.virtualScrolling ? 'translateY(' + getOffset() + 'px)' : 'none'">
+    
+    <!-- Item list -->
+    <div 
+      *ngFor="let item of visibleItems; trackBy: trackByFn"
+      class="scroll-item"
+      [attr.data-index]="items.indexOf(item)">
+      
+      <!-- Content projection for custom item template -->
+      <ng-container *ngIf="itemTemplate">
+        <ng-container 
+          *ngTemplateOutlet="itemTemplate; context: { $implicit: item, index: items.indexOf(item) }">
+        </ng-container>
+      </ng-container>
+
+      <!-- Fallback if no template provided -->
+      <div *ngIf="!itemTemplate" class="default-item">
+        {{ item | json }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading skeleton -->
+  <div *ngIf="state.isLoading" class="loading-container">
+    <div class="skeleton-item" *ngFor="let i of [1,2,3,4,5]">
+      <div class="skeleton-image"></div>
+      <div class="skeleton-content">
+        <div class="skeleton-title"></div>
+        <div class="skeleton-text"></div>
+        <div class="skeleton-text short"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="state.error && !state.isLoading" class="error-container">
+    <div class="error-content">
+      <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <h3>Failed to load items</h3>
+      <p>{{ state.error.message }}</p>
+      <button class="retry-button" (click)="retry()">
+        Retry
+      </button>
+    </div>
+  </div>
+
+  <!-- End of list message -->
+  <div *ngIf="!state.hasMore && !state.isLoading && items.length > 0" class="end-message">
+    <p>You've reached the end! 🎉</p>
+    <p class="item-count">{{ state.totalItems }} items loaded</p>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!state.isLoading && items.length === 0 && !state.error" class="empty-state">
+    <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+    <h3>No items found</h3>
+    <p>Try adjusting your filters or check back later</p>
+  </div>
+
+  <!-- Intersection observer sentinel -->
+  <div #sentinel class="scroll-sentinel"></div>
+</div>
+
+<!-- Pull to refresh indicator (optional) -->
+<div class="pull-refresh-indicator" *ngIf="false">
+  <div class="spinner"></div>
+</div>

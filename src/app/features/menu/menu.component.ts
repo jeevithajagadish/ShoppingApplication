@@ -17,11 +17,13 @@ export class MenuComponent {
         this.items = [
             {
                 label: 'Home',
-                icon: 'pi pi-home'
+                icon: 'pi pi-home',
+                routerLink: '/'
             },
             {
-                label: 'Features',
-                icon: 'pi pi-star'
+                label: 'Products',
+                icon: 'pi pi-star',
+                routerLink: '/products'
             },
             {
                 label: 'Projects',

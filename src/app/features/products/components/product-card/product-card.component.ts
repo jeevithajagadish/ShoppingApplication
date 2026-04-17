@@ -23,7 +23,7 @@ export class ProductCardComponent {
   }
 
   openProductDetails() {
-      this.router.navigate(['/product',this.productItem.id])
+      this.router.navigate(['products/product',this.productItem.id])
     }
 
 }
